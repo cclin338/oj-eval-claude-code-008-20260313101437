@@ -1,0 +1,163 @@
+# 2277 - if else
+# Read two characters and output '1' if same, '0' if different
+
+# Read two chars
+A<I
+B<I
+
+# Strategy: Initialize memory region with '0' (ASCII 48)
+# Then set mem[A] = '1' (ASCII 49)
+# Then output mem[B]
+# If A == B, output will be '1', otherwise '0'
+
+# Initialize memory 0-255 with '0'
+C<0
+[0]<48
+C<1
+[1]<48
+C<2
+[2]<48
+# ... This is too long!
+
+# Better strategy: Initialize a range we care about
+# Actually, let's just use the fact that memory starts at 0
+# We can set all ASCII printable chars (or common ones)
+
+# Simpler: Set memory to 48 for range, then override one position
+# Since we can't loop efficiently, let's initialize manually for common range
+# But this might be too long
+
+# Most efficient: Use uninitialized memory (which is 0)
+# Set mem[A] = 1 (numeric 1, not ASCII)
+# Then check mem[B]
+# If mem[B] == 1, output '1', else output '0'
+# But we can't do direct conditionals!
+
+# Solution: Use lookup in two steps
+# Step 1: Set mem[A] = something unique
+# Step 2: Check if mem[B] == that unique value
+
+# Actually, simplest approach:
+# mem[A] = B
+# Then check if mem[A] == B (but we can't check equality directly)
+
+# BEST approach: Use double memory lookup
+[A]<49   # Set mem[A] to '1' (ASCII 49)
+C<[B]    # Load mem[B]
+# If A == B, C = 49
+# If A != B, C = 0 (uninitialized memory)
+# But we need to convert 0 to '0' (ASCII 48)
+
+# Add default: initialize mem[B] position to '0' first
+# But if we do this after setting [A], it might overwrite
+
+# Revised approach:
+# Initialize all to '0', then set [A] to '1'
+# But we need efficient initialization
+
+# Practical approach: Initialize common ASCII range (32-126)
+D<32
+[32]<48
+[33]<48
+[34]<48
+[35]<48
+[36]<48
+[37]<48
+[38]<48
+[39]<48
+[40]<48
+[41]<48
+[42]<48
+[43]<48
+[44]<48
+[45]<48
+[46]<48
+[47]<48
+[48]<48
+[49]<48
+[50]<48
+[51]<48
+[52]<48
+[53]<48
+[54]<48
+[55]<48
+[56]<48
+[57]<48
+[58]<48
+[59]<48
+[60]<48
+[61]<48
+[62]<48
+[63]<48
+[64]<48
+[65]<48
+[66]<48
+[67]<48
+[68]<48
+[69]<48
+[70]<48
+[71]<48
+[72]<48
+[73]<48
+[74]<48
+[75]<48
+[76]<48
+[77]<48
+[78]<48
+[79]<48
+[80]<48
+[81]<48
+[82]<48
+[83]<48
+[84]<48
+[85]<48
+[86]<48
+[87]<48
+[88]<48
+[89]<48
+[90]<48
+[91]<48
+[92]<48
+[93]<48
+[94]<48
+[95]<48
+[96]<48
+[97]<48
+[98]<48
+[99]<48
+[100]<48
+[101]<48
+[102]<48
+[103]<48
+[104]<48
+[105]<48
+[106]<48
+[107]<48
+[108]<48
+[109]<48
+[110]<48
+[111]<48
+[112]<48
+[113]<48
+[114]<48
+[115]<48
+[116]<48
+[117]<48
+[118]<48
+[119]<48
+[120]<48
+[121]<48
+[122]<48
+[123]<48
+[124]<48
+[125]<48
+[126]<48
+
+# Now set mem[A] to '1'
+[A]<49
+
+# Output mem[B]
+O<[B]
+
+# Halt
+Z<1

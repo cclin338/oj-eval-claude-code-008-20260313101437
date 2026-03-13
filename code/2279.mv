@@ -1,0 +1,11 @@
+# 2279 - echo
+# Read input and output exactly the same content
+# When input ends (returns 0), stop
+
+# Setup halt condition: mem[0] = 1 (to halt when input is 0)
+[0]<1
+
+# Main loop (program loops automatically)
+A<I     # Read character
+Z<[A]   # Halt if A == 0 (because mem[0] = 1)
+O<A     # Output character (only if we didn't halt)

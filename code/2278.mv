@@ -1,0 +1,31 @@
+# 2278 - i++
+# Read a digit '0'-'9' and output the next digit (with wraparound)
+
+# Read input
+A<I
+
+# Create lookup table for increment
+# mem[48] = 49 ('0' -> '1')
+# mem[49] = 50 ('1' -> '2')
+# ...
+# mem[57] = 48 ('9' -> '0')
+
+[48]<49
+[49]<50
+[50]<51
+[51]<52
+[52]<53
+[53]<54
+[54]<55
+[55]<56
+[56]<57
+[57]<48
+
+# Use A as index to lookup
+B<[A]
+
+# Output result
+O<B
+
+# Halt
+Z<1
